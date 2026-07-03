@@ -118,16 +118,19 @@ This is the actual low-level machinery that lets any thread — most importantly
 
 ```mermaid
 flowchart LR
-    subgraph BG[Background Thread]
-        B1[Do slow work] --> B2[handler.post( Runnable )]
+
+    subgraph BG["Background Thread"]
+        B1["Do slow work"] --> B2["handler.post(Runnable)"]
     end
-    subgraph MAIN[Main Thread]
-        M1[Looper.loop - infinite loop]
-        MQ[(MessageQueue)]
-        M1 -->|pulls next message| MQ
-        MQ -->|dispatches| M2[Runnable.run executes HERE, safely on Main Thread]
+
+    subgraph MAIN["Main Thread"]
+        M1["Looper.loop() - Infinite Loop"]
+        MQ["MessageQueue"]
+        M1 -->|"Gets next message"| MQ
+        MQ -->|"Dispatches Runnable"| M2["Runnable.run() executes on Main Thread"]
     end
-    B2 -->|enqueue| MQ
+
+    B2 -->|"Enqueue"| MQ
 ```
 
 ### Code
