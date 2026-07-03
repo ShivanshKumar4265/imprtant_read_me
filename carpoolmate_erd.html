@@ -1,0 +1,161 @@
+
+<style>
+#erd svg { max-width: 100%; }
+#erd svg.erDiagram .divider path { stroke-opacity: 0.4; }
+#erd svg.erDiagram .row-rect-odd path,
+#erd svg.erDiagram .row-rect-odd rect,
+#erd svg.erDiagram .row-rect-even path,
+#erd svg.erDiagram .row-rect-even rect { stroke: none !important; }
+</style>
+<div id="erd" style="padding:8px 0;overflow-x:auto;"></div>
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+await document.fonts.ready;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"Anthropic Sans", sans-serif',
+  themeVariables: {
+    darkMode: dark,
+    fontSize: '12px',
+    fontFamily: '"Anthropic Sans", sans-serif',
+    lineColor: dark ? '#9c9a92' : '#73726c',
+    textColor: dark ? '#c2c0b6' : '#3d3d3a',
+    primaryColor: dark ? '#1e2535' : '#E6F1FB',
+    primaryBorderColor: dark ? '#378ADD' : '#185FA5',
+    primaryTextColor: dark ? '#c2c0b6' : '#0C447C',
+    attributeBackgroundColorEven: dark ? '#171c27' : '#F1EFE8',
+    attributeBackgroundColorOdd: dark ? '#1a2030' : '#ffffff',
+  },
+});
+const diagram = `erDiagram
+  USERS {
+    bigint id PK
+    varchar name
+    varchar phone UK
+    varchar email
+    enum role
+    bool aadhaar_verified
+    timestamp created_at
+  }
+  DRIVER_PROFILES {
+    bigint id PK
+    bigint user_id FK
+    varchar license_no UK
+    varchar vehicle_no UK
+    varchar vehicle_type
+    int total_seats
+    decimal rating
+    bool is_active
+  }
+  RIDES {
+    bigint id PK
+    bigint driver_id FK
+    decimal origin_lat
+    decimal origin_lng
+    varchar origin_name
+    decimal dest_lat
+    decimal dest_lng
+    varchar dest_name
+    text polyline
+    time depart_time
+    bool recurring
+    json repeat_days
+    int seats_available
+    decimal price_per_seat
+    enum status
+  }
+  BOOKINGS {
+    bigint id PK
+    bigint ride_id FK
+    bigint rider_id FK
+    decimal pickup_lat
+    decimal pickup_lng
+    varchar pickup_name
+    int seats_booked
+    decimal fare
+    varchar ride_pin
+    enum status
+    timestamp booked_at
+  }
+  PAYMENTS {
+    bigint id PK
+    bigint booking_id FK
+    decimal amount
+    enum method
+    varchar razorpay_id
+    enum status
+    timestamp paid_at
+  }
+  RIDE_TRACKING {
+    bigint id PK
+    bigint ride_id FK
+    decimal lat
+    decimal lng
+    decimal speed_kmh
+    timestamp recorded_at
+  }
+  RATINGS {
+    bigint id PK
+    bigint booking_id FK
+    bigint from_user_id FK
+    bigint to_user_id FK
+    tinyint stars
+    text comment
+    timestamp rated_at
+  }
+  SOS_ALERTS {
+    bigint id PK
+    bigint booking_id FK
+    bigint triggered_by FK
+    decimal lat
+    decimal lng
+    enum status
+    timestamp triggered_at
+    timestamp resolved_at
+  }
+  NOTIFICATIONS {
+    bigint id PK
+    bigint user_id FK
+    varchar title
+    text body
+    enum type
+    bool is_read
+    timestamp sent_at
+  }
+
+  USERS ||--o| DRIVER_PROFILES : "has profile"
+  DRIVER_PROFILES ||--o{ RIDES : "posts"
+  USERS ||--o{ BOOKINGS : "books"
+  RIDES ||--o{ BOOKINGS : "has"
+  BOOKINGS ||--o| PAYMENTS : "paid via"
+  RIDES ||--o{ RIDE_TRACKING : "tracked by"
+  BOOKINGS ||--o{ RATINGS : "rated in"
+  BOOKINGS ||--o{ SOS_ALERTS : "triggers"
+  USERS ||--o{ NOTIFICATIONS : "receives"
+`;
+const { svg } = await mermaid.render('erd-svg', diagram);
+document.getElementById('erd').innerHTML = svg;
+
+document.querySelectorAll('#erd svg.erDiagram .node').forEach(node => {
+  const firstPath = node.querySelector('path[d]');
+  if (!firstPath) return;
+  const d = firstPath.getAttribute('d');
+  const nums = d.match(/-?[\d.]+/g)?.map(Number);
+  if (!nums || nums.length < 8) return;
+  const xs = [nums[0], nums[2], nums[4], nums[6]];
+  const ys = [nums[1], nums[3], nums[5], nums[7]];
+  const x = Math.min(...xs), y = Math.min(...ys);
+  const w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+  const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+  rect.setAttribute('x', x); rect.setAttribute('y', y);
+  rect.setAttribute('width', w); rect.setAttribute('height', h);
+  rect.setAttribute('rx', '8');
+  for (const a of ['fill','stroke','stroke-width','class','style']) {
+    if (firstPath.hasAttribute(a)) rect.setAttribute(a, firstPath.getAttribute(a));
+  }
+  firstPath.replaceWith(rect);
+});
+document.querySelectorAll('#erd svg.erDiagram .row-rect-odd path, #erd svg.erDiagram .row-rect-even path').forEach(p => p.setAttribute('stroke','none'));
+</script>

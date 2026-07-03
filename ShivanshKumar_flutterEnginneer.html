@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shivansh Kumar – Flutter Engineer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page { size: A4 portrait; margin: 0; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #c8c8c8;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+    font-size: 11px;
+    color: #000;
+  }
+
+  /* ── A4 PAGE ─────────────────────── */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    background: #fff;
+    padding: 13mm 14mm 11mm 14mm;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.22);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── HEADER ─────────────────────── */
+  .name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.1;
+    color: #000;
+  }
+
+  .contact-line {
+    font-size: 10.5px;
+    color: #000;
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  .contact-line a { color: #000; text-decoration: none; }
+
+  .hd-rule {
+    border: none;
+    border-top: 1.5px solid #000;
+    margin: 6px 0 0 0;
+  }
+
+  /* ── SECTION ─────────────────────── */
+  .sec {
+    margin-top: 7px;
+  }
+
+  .sec-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #000;
+    border-bottom: 1px solid #000;
+    padding-bottom: 1.5px;
+    margin-bottom: 5px;
+  }
+
+  /* ── SKILLS ──────────────────────── */
+  .sk-row {
+    display: flex;
+    font-size: 10.5px;
+    line-height: 1.5;
+    margin-bottom: 1px;
+    color: #000;
+  }
+
+  .sk-cat {
+    font-weight: 700;
+    width: 120px;
+    flex-shrink: 0;
+  }
+
+  .sk-val { flex: 1; }
+
+  /* ── EXPERIENCE ──────────────────── */
+  .exp-block { margin-bottom: 6px; }
+
+  .exp-co-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .exp-co {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #000;
+  }
+
+  .exp-loc {
+    font-size: 10px;
+    color: #000;
+    font-weight: 400;
+  }
+
+  .exp-role-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 1px;
+    margin-bottom: 2px;
+  }
+
+  .exp-role {
+    font-size: 10.5px;
+    font-weight: 700;
+    font-style: italic;
+    color: #000;
+  }
+
+  .exp-date {
+    font-size: 10px;
+    color: #000;
+    white-space: nowrap;
+  }
+
+  .sub-sep {
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px dashed #999;
+  }
+
+  /* ── BULLETS ─────────────────────── */
+  ul.bl {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }s
+
+  ul.bl li {
+    font-size: 10.5px;
+    color: #000;
+    line-height: 1.52;
+    padding-left: 11px;
+    position: relative;
+    margin-bottom: 1.5px;
+  }
+
+  ul.bl li::before {
+    content: "\2022";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #000;
+  }
+
+  /* ── TRAINING ────────────────────── */
+  .train-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .train-title { font-size: 10.5px; font-weight: 700; color: #000; }
+
+  .train-body { font-size: 10.5px; color: #000; line-height: 1.48; margin-top: 1px; }
+
+  /* ── PROJECTS ────────────────────── */
+  .proj-block { margin-bottom: 5px; }
+
+  .proj-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .proj-name { font-size: 11px; font-weight: 700; color: #000; }
+
+  .proj-status { font-size: 10px; color: #000; }
+
+  .proj-tech { font-size: 10px; color: #000; font-style: italic; margin-bottom: 1.5px; }
+
+  /* ── EDU ─────────────────────────── */
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 3px;
+  }
+
+  .edu-deg { font-size: 10.5px; font-weight: 700; color: #000; }
+  .edu-inst { font-size: 10px; color: #000; }
+  .edu-meta { font-size: 10px; color: #000; text-align: right; white-space: nowrap; padding-left: 6px; }
+
+  /* ── ACHIEVEMENTS ────────────────── */
+  /* inline with ul.bl */
+
+  @media print {
+    body { background: none; padding: 0; margin: 0; display: block; }
+    .page { box-shadow: none; margin: 0; overflow: hidden; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ HEADER ══════════════════════════════════════════════════ -->
+  <div class="name">Shivansh Kumar</div>
+  <div class="contact-line">
+  <a href="https://kumarshivansh.vercel.app">Portfolio/kumarshivansh</a> &nbsp;|&nbsp;
+    kumarshivansh1013@gmail.com &nbsp;|&nbsp;
+    <a href="https://linkedin.com/in/shivansh-kumar-492b3021b">linkedin.com/in/shivansh-kumar</a> &nbsp;|&nbsp;
+    <a href="https://github.com/ShivanshKumar4265">github.com/ShivanshKumar4265</a> &nbsp;|&nbsp;
+    <a href="https://leetcode.com/u/Shivanshkumar4265_/">leetcode.com/Shivanshkumar4265</a> &nbsp;|&nbsp;
+    Noida, India
+  </div>
+  <hr class="hd-rule">
+
+  <!-- ══ SUMMARY ════════════════════════════════════════════════ -->
+  <div class="sec">
+    <div class="sec-title">Summary</div>
+    <div style="font-size:10.5px;line-height:1.52;color:#000;">
+      Flutter Engineer with 1.5+ years shipping 3 production apps (30K+ Play Store downloads) using Dart, BLoC, and Feature-First Clean Architecture. Grounded in Android native (Java/Kotlin) and advancing in Java backend engineering with Spring Boot, Spring WebSocket, Redis, and MySQL.
+    </div>
+  </div>
+
+  <!-- ══ SKILLS ═════════════════════════════════════════════════ -->
+  <div class="sec">
+    <div class="sec-title">Technical Skills</div>
+    <div class="sk-row"><span class="sk-cat">Mobile</span><span class="sk-val">Flutter · Dart · BLoC · Feature-First Clean Architecture · MVVM · Platform Channels · Dio · HTTP</span></div>
+    <div class="sk-row"><span class="sk-cat">Android Native</span><span class="sk-val">Java · Kotlin · XML · Room DB · SQLite · Material Design 2 &amp; 3 · Retrofit · OkHttp</span></div>
+    <div class="sk-row"><span class="sk-cat">Backend &amp; DB</span><span class="sk-val">Spring Boot · Spring Security (JWT) · Spring WebSocket (STOMP) · REST API · MySQL · Redis · Hibernate · Spring Data JPA · JDBC</span></div>
+    <div class="sk-row"><span class="sk-cat">Firebase &amp; SDKs</span><span class="sk-val">Firestore · Auth · FCM · Google Maps API · Google Drive API · OAuth 2.0 · Mapbox GL · Razorpay</span></div>
+    <div class="sk-row"><span class="sk-cat">Patterns &amp; Tools</span><span class="sk-val">Repository · Observer · Singleton · Factory · Builder · Strategy · MVC · MVVM &nbsp;|&nbsp; Git · GitHub · Postman · Figma</span></div>
+  </div>
+
+  <!-- ══ EXPERIENCE ════════════════════════════════════════════ -->
+  <div class="sec">
+    <div class="sec-title">Experience</div>
+
+    <div class="exp-block">
+      <div class="exp-co-row">
+        <span class="exp-co">Inventics Software Pvt. Ltd.</span>
+        <span class="exp-loc">Noida, India</span>
+      </div>
+
+      <div class="exp-role-row">
+        <span class="exp-role">Software Development Engineer (SDE) — Flutter</span>
+        <span class="exp-date">Aug 2024 – Nov 2025</span>
+      </div>
+      <ul class="bl">
+        <li>Architected and shipped 3 cross-platform Flutter apps (Feature-First Clean Architecture, BLoC) to production, accumulating <strong>30K+ combined Google Play Store downloads</strong>.</li>
+        <li>Engineered Google Maps Direction/Places API, Google Drive backup pipeline (OAuth 2.0), FCM push notifications, and Payment Gateway SDK integration across all production apps.</li>
+        <li>Refactored Flutter and Android codebases, cutting user-reported issues by <strong>20%</strong> and raising app stability by <strong>15%</strong>.</li>
+        <li>Translated Figma designs into pixel-perfect Material Design 3 UIs, collaborating with product and design stakeholders each sprint.</li>
+      </ul>
+
+      <div class="sub-sep">
+        <div class="exp-role-row">
+          <span class="exp-role">Software Engineer Intern — Android Native</span>
+          <span class="exp-date">Feb 2024 – Jul 2024</span>
+        </div>
+        <ul class="bl">
+          <li>Built Android features in Java and Kotlin (XML, Room DB, MVVM) and implemented Repository + Observer patterns for clean data-layer separation.</li>
+          <li>Integrated REST APIs via Retrofit and OkHttp; resolved production bugs that contributed to a stability uplift and earned full-time promotion to SDE.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TRAINING ══════════════════════════════════════════════ -->
+  <div class="sec">
+    <div class="sec-title">Training</div>
+    <div class="train-row">
+      <span class="train-title">QSpiders — Java Full-Stack Engineering Program</span>
+      <span class="exp-date">Jan 2026 – Present</span>
+    </div>
+    <div class="train-body">OOP design patterns (Singleton, Factory, Observer, Strategy, Builder), Spring Boot REST APIs, Hibernate ORM, JDBC, MySQL.</div>
+  </div>
+
+  <!-- ══ PROJECTS ══════════════════════════════════════════════ -->
+  <div class="sec">
+    <div class="sec-title">Projects</div>
+
+    <div class="proj-block">
+      <div class="proj-row">
+        <span class="proj-name">Geospatial Carpooling Platform</span>
+        <span class="proj-status">In Progress &nbsp;|&nbsp; Solo</span>
+      </div>
+      <div class="proj-tech">Java · Spring Boot · Spring Security (JWT) · Spring WebSocket (STOMP) · MySQL · Redis · Flutter · Mapbox GL · Firebase FCM · Razorpay</div>
+      <ul class="bl">
+        <li>Designed a geospatial ride-matching engine using the Haversine algorithm and Mapbox polyline decoding to identify pickup points within 500 m of driver routes, achieving ~95% route-match accuracy across 60–90 km commute corridors.</li>
+        <li>Built a real-time GPS tracking pipeline via Spring WebSocket + STOMP streaming driver location every 3 s, cutting ETA estimation error by ~40% versus schedule-based estimation.</li>
+        <li>Optimized ride-search APIs with Redis caching (TTL: 60 s), reducing MySQL read load by ~45% and maintaining sub-500 ms response times.</li>
+        <li>Secured OTP-based boarding verification using Redis TTL + Firebase FCM with 5-minute expiring codes; integrated Mapbox Directions API achieving ~98% distance-calculation precision.</li>
+      </ul>
+    </div>
+
+    <div class="proj-block">
+      <div class="proj-row">
+        <span class="proj-name">SpinCycle — Laundry Service App</span>
+        <span class="proj-status">10K+ Downloads &nbsp;|&nbsp; Solo &nbsp;|&nbsp; <a href="https://play.google.com/store/apps/details?id=com.spin_cycle.android&hl=en_IN" style="color:#000;">Play Store ↗</a></span>
+      </div>
+      <div class="proj-tech">Flutter · Dart · BLoC · Google Maps Direction &amp; Places API · REST API</div>
+      <ul class="bl">
+        <li>Launched a production laundry-service app for a Bengaluru startup using Feature-First Clean Architecture and BLoC; rendered real-time pickup/drop route polylines via Google Maps Direction &amp; Places APIs.</li>
+      </ul>
+    </div>
+
+    <div class="proj-block">
+      <div class="proj-row">
+        <span class="proj-name">SalarySlip — Enterprise HR Platform</span>
+        <span class="proj-status">10K+ Downloads &nbsp;|&nbsp; Solo &nbsp;|&nbsp;
+          <a href="https://play.google.com/store/apps/details?id=com.salaryslip.employee&hl=en_IN" style="color:#000;">Employee ↗</a>
+          &nbsp;&amp;&nbsp;
+          <a href="https://play.google.com/store/apps/details?id=com.ispl.salaryslipemployer&hl=en_IN" style="color:#000;">Employer ↗</a>
+        </span>
+      </div>
+      <div class="proj-tech">Flutter · Dart · BLoC · Google Maps API · FCM · REST API</div>
+      <ul class="bl">
+        <li>Delivered an enterprise HR app covering digital attendance, payroll computation, salary-slip generation, and staff performance monitoring; implemented geofenced Maps attendance verification and FCM notification pipelines.</li>
+      </ul>
+    </div>
+
+    <div class="proj-block">
+      <div class="proj-row">
+        <span class="proj-name">Gaushala — NGO Donation Platform</span>
+        <span class="proj-status">Solo &nbsp;|&nbsp;
+          <a href="https://play.google.com/store/apps/details?id=com.ispl.gaushala_donor&hl=en_IN" style="color:#000;">Donor ↗</a>
+          &nbsp;&amp;&nbsp;
+          <a href="https://play.google.com/store/apps/details?id=com.ispl.gaushala&hl=en_IN" style="color:#000;">Owner ↗</a>
+        </span>
+      </div>
+      <div class="proj-tech">Flutter · Dart · BLoC · Payment Gateway SDK · FCM · REST API</div>
+      <ul class="bl">
+        <li>Launched a dual-role NGO platform (owner + donor) with real-time payment gateway transactions, FCM push alerts, and live donation management; structured with MVVM + BLoC + Feature-First for multi-role scalability.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ EDUCATION ════════════════════════════════════════════ -->
+  <div class="sec">
+    <div class="sec-title">Education</div>
+    <div class="edu-row">
+      <div><div class="edu-deg">B.Tech — Computer Science Engineering</div><div class="edu-inst">Kanpur Institute of Technology</div></div>
+      <div class="edu-meta">2020 – 2024 &nbsp;|&nbsp; 7.93 CGPA</div>
+    </div>
+    <div class="edu-row">
+      <div><div class="edu-deg">Intermediate — PCM</div><div class="edu-inst">Nimawat Public School</div></div>
+      <div class="edu-meta">2019 &nbsp;|&nbsp; 89.4%</div>
+    </div>
+  </div>
+
+  <!-- ══ ACHIEVEMENTS + LEADERSHIP ═══════════════════════════ -->
+  <div class="sec">
+    <div class="sec-title">Achievements &amp; Leadership</div>
+    <ul class="bl">
+      <li>Selected as <strong>GDSC Lead</strong> by Google (2023); founded and grew a 100+ member developer community at Kanpur IT, organized HacktoVerse 2023 (300+ participants, 95% positive feedback) partnering with MillionJs and Faraday Africa.</li>
+      <li>Directed <strong>Aviothic 1.0</strong> hackathon (2023) — 12-hour beginner event with 300+ participants; mentored teams on Git, architecture, and open-source contribution.</li>
+      <li>Ranked <strong>2nd of 500+ NCC cadets</strong> in rifle shooting at national camp (2019); ranked <strong>2nd of 120 students</strong> in Intermediate at school (2019).</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
+

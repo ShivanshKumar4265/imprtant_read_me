@@ -1,0 +1,201 @@
+<style>
+  #erd-wrap {
+    padding: 1rem 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  #erd {
+    width: 100%;
+  }
+
+  /* Entity boxes */
+  #erd svg .er.entityBox {
+    fill: #ffffff !important;
+    stroke: #000000 !important;
+    stroke-width: 1.5px !important;
+  }
+
+  /* Relationship lines */
+  #erd svg .er.relationshipLine {
+    stroke: #000000 !important;
+  }
+
+  /* ALL TEXT BLACK */
+  #erd svg text,
+  #erd svg tspan,
+  #erd svg .text,
+  #erd svg .er.relationshipLabel,
+  #erd svg .er.entityLabel,
+  #erd svg .er.attributeBoxVal {
+    fill: #000000 !important;
+    color: #000000 !important;
+    stroke: none !important;
+    font-family: "Anthropic Sans", sans-serif !important;
+  }
+</style>
+
+<div id="erd-wrap">
+  <div id="erd"></div>
+</div>
+
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+
+await document.fonts.ready;
+
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"Anthropic Sans", sans-serif',
+  themeVariables: {
+    darkMode: false,
+    fontSize: '13px',
+    fontFamily: '"Anthropic Sans", sans-serif',
+
+    textColor: '#000000',
+    primaryTextColor: '#000000',
+    secondaryTextColor: '#000000',
+    tertiaryTextColor: '#000000',
+
+    lineColor: '#000000',
+
+    mainBkg: '#ffffff',
+    primaryColor: '#ffffff',
+    secondaryColor: '#ffffff',
+    tertiaryColor: '#ffffff'
+  }
+});
+
+const diagram = `
+erDiagram
+
+  users {
+    bigint id PK
+    varchar name
+    varchar email
+    varchar phone_number
+    enum gender
+    date dob
+    varchar city
+    varchar profile_picture
+    varchar emergency_contact_name
+    varchar emergency_contact_number
+  }
+
+  vehicles {
+    bigint id PK
+    bigint user_id FK
+    varchar vehicle_number UK
+    varchar vehicle_type
+    varchar vehicle_model
+    varchar color
+    int total_seats
+    boolean is_verified
+    datetime created_at
+    datetime updated_at
+    datetime deleted_at
+  }
+
+  preferences {
+    bigint id PK
+    varchar name UK
+    varchar description
+    boolean is_active
+    datetime created_at
+  }
+
+  ride_offers {
+    bigint id PK
+    bigint driver_id FK
+    bigint vehicle_id FK
+    varchar pickup_location
+    varchar pickup_landmark
+    point pickup_point
+    varchar destination_location
+    point destination_point
+    varchar route_stops
+    text pickup_instructions
+    float flexible_pickup_radius_km
+    date ride_date
+    time departure_time
+    bigint return_ride_id FK
+    boolean is_repeat
+    enum repeat_type
+    int available_seats
+    decimal price_per_seat
+    enum status
+    boolean share_emergency_contact
+    datetime created_at
+    datetime updated_at
+    datetime deleted_at
+  }
+
+  ride_offer_preferences {
+    bigint id PK
+    bigint ride_offer_id FK
+    bigint preference_id FK
+  }
+
+  users ||--o{ vehicles : owns
+  users ||--o{ ride_offers : creates
+  vehicles ||--o{ ride_offers : used_in
+  ride_offers ||--o{ ride_offer_preferences : has
+  preferences ||--o{ ride_offer_preferences : tagged_in
+  ride_offers }o--o| ride_offers : return_ride_of
+`;
+
+const { svg } = await mermaid.render('erd-svg', diagram);
+
+document.getElementById('erd').innerHTML = svg;
+
+/* Force ALL SVG text black */
+document.querySelectorAll('#erd svg text, #erd svg tspan').forEach(el => {
+  el.setAttribute('fill', '#000000');
+  el.style.fill = '#000000';
+});
+
+/* Rounded table corners */
+document.querySelectorAll('#erd svg.erDiagram .node').forEach(node => {
+  const firstPath = node.querySelector('path[d]');
+  if (!firstPath) return;
+
+  const d = firstPath.getAttribute('d');
+  const nums = d.match(/-?[\d.]+/g)?.map(Number);
+
+  if (!nums || nums.length < 8) return;
+
+  const xs = [nums[0], nums[2], nums[4], nums[6]];
+  const ys = [nums[1], nums[3], nums[5], nums[7]];
+
+  const x = Math.min(...xs);
+  const y = Math.min(...ys);
+  const w = Math.max(...xs) - x;
+  const h = Math.max(...ys) - y;
+
+  const rect = document.createElementNS(
+    'http://www.w3.org/2000/svg',
+    'rect'
+  );
+
+  rect.setAttribute('x', x);
+  rect.setAttribute('y', y);
+  rect.setAttribute('width', w);
+  rect.setAttribute('height', h);
+  rect.setAttribute('rx', '10');
+
+  rect.setAttribute('fill', '#ffffff');
+  rect.setAttribute('stroke', '#000000');
+  rect.setAttribute('stroke-width', '1.5');
+
+  firstPath.replaceWith(rect);
+});
+
+/* Remove row separators */
+document.querySelectorAll(
+  '#erd svg.erDiagram .row-rect-odd path, #erd svg.erDiagram .row-rect-even path'
+).forEach(p => {
+  p.setAttribute('stroke', 'none');
+});
+</script>

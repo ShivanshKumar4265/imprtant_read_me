@@ -1,0 +1,1171 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:20px 16px 60px;font-family:var(--font-sans,sans-serif)}
+.hdr h1{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.hdr p{font-size:13px;color:var(--color-text-secondary);margin-top:4px}
+.prog{display:flex;gap:4px;margin:14px 0 20px}
+.ps{height:5px;flex:1;border-radius:3px}
+.phase{margin-bottom:24px;border-radius:14px;overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+.ph{padding:14px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.ph:hover{filter:brightness(.97)}
+.pbadge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;letter-spacing:.4px}
+.ptitle{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.psub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.chev{font-size:13px;color:var(--color-text-tertiary);transition:transform .25s}
+.chev.open{transform:rotate(180deg)}
+.pbody{display:none;padding:0 20px 20px;background:var(--color-background-primary)}
+.pbody.open{display:block}
+.sec{margin-top:18px}
+.sec-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:12px 14px;background:var(--color-background-secondary)}
+.card:hover{border-color:var(--color-border-secondary)}
+.cname{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.cname i{font-size:14px;color:var(--color-text-tertiary)}
+ul.subs{list-style:none}
+ul.subs li{font-size:11.5px;color:var(--color-text-secondary);padding:2px 0 2px 10px;position:relative;line-height:1.5}
+ul.subs li::before{content:"·";position:absolute;left:0;color:var(--color-text-tertiary)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lc{font-size:10.5px;padding:3px 8px;border-radius:6px;text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:3px;border:0.5px solid}
+.lc-lc{background:#FFF7E6;color:#B45309;border-color:#F59E0B}
+.lc-cf{background:#E6F0FF;color:#1D4ED8;border-color:#3B82F6}
+.lc-tag{background:var(--color-background-secondary);color:var(--color-text-secondary);border-color:var(--color-border-tertiary);font-weight:400}
+@media(prefers-color-scheme:dark){
+  .lc-lc{background:#412402;color:#FAC775;border-color:#BA7517}
+  .lc-cf{background:#042C53;color:#85B7EB;border-color:#185FA5}
+}
+.tip{background:var(--color-background-secondary);border-left:3px solid #EF9F27;border-radius:0 8px 8px 0;padding:10px 14px;margin-top:14px;font-size:12px;color:var(--color-text-secondary)}
+.tip strong{color:var(--color-text-primary);font-weight:500}
+.var-pill{font-size:10px;padding:2px 7px;border-radius:10px;background:var(--color-background-info);color:var(--color-text-info);margin-left:4px;font-weight:400}
+
+.p1 .ph{background:#EAF3DE}.p1 .pbadge{background:#C0DD97;color:#3B6D11}
+.p2 .ph{background:#E6F1FB}.p2 .pbadge{background:#B5D4F4;color:#185FA5}
+.p3 .ph{background:#EEEDFE}.p3 .pbadge{background:#CECBF6;color:#3C3489}
+.p4 .ph{background:#FAEEDA}.p4 .pbadge{background:#FAC775;color:#633806}
+.p5 .ph{background:#FAECE7}.p5 .pbadge{background:#F5C4B3;color:#712B13}
+.p6 .ph{background:#E1F5EE}.p6 .pbadge{background:#9FE1CB;color:#085041}
+.p7 .ph{background:#FBEAF0}.p7 .pbadge{background:#F4C0D1;color:#72243E}
+.p8 .ph{background:#F1EFE8}.p8 .pbadge{background:#D3D1C7;color:#5F5E5A}
+@media(prefers-color-scheme:dark){
+  .p1 .ph{background:#173404}.p1 .pbadge{background:#27500A;color:#C0DD97}
+  .p2 .ph{background:#042C53}.p2 .pbadge{background:#0C447C;color:#B5D4F4}
+  .p3 .ph{background:#26215C}.p3 .pbadge{background:#3C3489;color:#CECBF6}
+  .p4 .ph{background:#412402}.p4 .pbadge{background:#633806;color:#FAC775}
+  .p5 .ph{background:#4A1B0C}.p5 .pbadge{background:#712B13;color:#F5C4B3}
+  .p6 .ph{background:#04342C}.p6 .pbadge{background:#085041;color:#9FE1CB}
+  .p7 .ph{background:#4B1528}.p7 .pbadge{background:#72243E;color:#F4C0D1}
+  .p8 .ph{background:#2C2C2A}.p8 .pbadge{background:#444441;color:#D3D1C7}
+}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">DSA FAANG Roadmap — 8 phases from basics to advanced, with LeetCode and Codeforces links</h2>
+<div class="hdr">
+  <h1>DSA — Complete FAANG Roadmap</h1>
+  <p>8 phases · Every algorithm, variation & problem pattern · LeetCode + Codeforces linked</p>
+</div>
+<div class="prog">
+  <div class="ps" style="background:#639922"></div>
+  <div class="ps" style="background:#378ADD"></div>
+  <div class="ps" style="background:#7F77DD"></div>
+  <div class="ps" style="background:#BA7517"></div>
+  <div class="ps" style="background:#D85A30"></div>
+  <div class="ps" style="background:#1D9E75"></div>
+  <div class="ps" style="background:#D4537E"></div>
+  <div class="ps" style="background:#888780"></div>
+</div>
+
+<!-- PHASE 1 -->
+<div class="phase p1">
+  <div class="ph" onclick="tog(this)">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:3px">
+        <span class="pbadge">Phase 1</span>
+        <span class="ptitle">Foundations & Complexity Analysis</span>
+      </div>
+      <div class="psub">Big-O · Recursion · Math essentials — before you write a single algorithm</div>
+    </div>
+    <span class="chev">▼</span>
+  </div>
+  <div class="pbody open">
+    <div class="sec">
+      <div class="sec-title">Complexity Analysis</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-chart-line" aria-hidden="true"></i> Time Complexity</div>
+          <ul class="subs">
+            <li>Big-O, Big-Θ, Big-Ω notation</li>
+            <li>O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ), O(n!)</li>
+            <li>Best / Average / Worst case analysis</li>
+            <li>Amortized analysis (push/pop, dynamic array)</li>
+            <li>Recurrence relations: substitution method</li>
+            <li>Master theorem: T(n) = aT(n/b) + f(n)</li>
+            <li>Akra-Bazzi method (advanced)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/explore/learn/card/recursion-i/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Recursion</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-stack-2" aria-hidden="true"></i> Space Complexity</div>
+          <ul class="subs">
+            <li>Auxiliary space vs total space</li>
+            <li>In-place algorithms</li>
+            <li>Recursion stack space</li>
+            <li>Space-time tradeoffs</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-math-function" aria-hidden="true"></i> Math Essentials</div>
+          <ul class="subs">
+            <li>Modular arithmetic: (a+b)%m, (a×b)%m</li>
+            <li>GCD / LCM: Euclidean algorithm</li>
+            <li>Extended Euclidean algorithm</li>
+            <li>Modular inverse: Fermat's little theorem</li>
+            <li>Prime numbers: trial division, Sieve of Eratosthenes</li>
+            <li>Segmented sieve</li>
+            <li>Sieve of Atkin</li>
+            <li>Fast exponentiation (binary exponentiation)</li>
+            <li>Combinatorics: nCr, nPr, Pascal's triangle</li>
+            <li>Catalan numbers</li>
+            <li>Fibonacci: matrix exponentiation O(log n)</li>
+            <li>Number theory: Euler's totient φ(n)</li>
+            <li>Chinese Remainder Theorem (CRT)</li>
+            <li>Bit manipulation: AND, OR, XOR, shifts</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/math/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Math</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=math" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Math</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-refresh" aria-hidden="true"></i> Recursion & Backtracking</div>
+          <ul class="subs">
+            <li>Base case, recursive case</li>
+            <li>Call stack visualization</li>
+            <li>Tail recursion optimization</li>
+            <li>Memoization (top-down DP)</li>
+            <li>Backtracking template: choose → explore → unchoose</li>
+            <li>Permutations, combinations, subsets via backtracking</li>
+            <li>Pruning: bounding functions</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/backtracking/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Backtracking</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=brute+force" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Brute Force</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tip">⚡ <strong>FAANG tip:</strong> You will be asked to state time & space complexity for every single solution. Practice deriving complexity before coding, not after. Master recurrence relations — they're the bridge to DP and divide & conquer.</div>
+  </div>
+</div>
+
+<!-- PHASE 2 -->
+<div class="phase p2">
+  <div class="ph" onclick="tog(this)">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:3px">
+        <span class="pbadge">Phase 2</span>
+        <span class="ptitle">Arrays, Strings & Hashing</span>
+      </div>
+      <div class="psub">Two pointers · Sliding window · Prefix sum · Hash maps</div>
+    </div>
+    <span class="chev">▼</span>
+  </div>
+  <div class="pbody">
+    <div class="sec">
+      <div class="sec-title">Arrays</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-list" aria-hidden="true"></i> Array Basics & Patterns</div>
+          <ul class="subs">
+            <li>Static vs dynamic arrays</li>
+            <li>Traversal, insertion, deletion: O(n)</li>
+            <li>Prefix sum: range query in O(1)</li>
+            <li>2D prefix sum (matrix range sum)</li>
+            <li>Difference array (range update in O(1))</li>
+            <li>Dutch National Flag (3-way partition)</li>
+            <li>Kadane's algorithm (max subarray)</li>
+            <li>Variants: max subarray with at most k negatives</li>
+            <li>Stock buy-sell: 1 transaction, k transactions</li>
+            <li>Trapping rain water</li>
+            <li>Product except self</li>
+            <li>Rotate array: reversal algorithm</li>
+            <li>Next permutation algorithm</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/array/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Arrays</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=arrays" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Arrays</a>
+            <span class="lc lc-tag">53, 238, 42, 121, 122, 123, 188</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-arrows-left-right" aria-hidden="true"></i> Two Pointers <span class="var-pill">5 variants</span></div>
+          <ul class="subs">
+            <li>Opposite ends: 2-sum sorted, container with most water</li>
+            <li>Same direction: remove duplicates, move zeros</li>
+            <li>Fast-slow (Floyd's): linked list cycle, find middle</li>
+            <li>Partition: in-place Dutch flag, quicksort partition</li>
+            <li>Three pointers: 3-sum, 3-way sort</li>
+            <li>Variations: k-sum (generalize to k pointers + recursion)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/two-pointers/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Two Pointers</a>
+            <span class="lc lc-tag">11, 15, 16, 18, 42, 167</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-window" aria-hidden="true"></i> Sliding Window <span class="var-pill">4 variants</span></div>
+          <ul class="subs">
+            <li>Fixed-size window: max sum subarray of size k</li>
+            <li>Variable-size (shrink/expand): longest substring without repeat</li>
+            <li>Count distinct in window: at most k distinct chars</li>
+            <li>Minimum window substring (two-pointer + freq map)</li>
+            <li>Sliding window maximum (monotonic deque)</li>
+            <li>At most k → exactly k trick</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/sliding-window/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Sliding Window</a>
+            <span class="lc lc-tag">3, 76, 239, 424, 992, 1004</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-search" aria-hidden="true"></i> Binary Search <span class="var-pill">6 variants</span></div>
+          <ul class="subs">
+            <li>Classic: find target in sorted array</li>
+            <li>Left boundary: first occurrence</li>
+            <li>Right boundary: last occurrence</li>
+            <li>Search in rotated sorted array</li>
+            <li>Search in rotated with duplicates</li>
+            <li>Search in 2D matrix (row+col binary search)</li>
+            <li>Binary search on answer: kth smallest, minimize max</li>
+            <li>Floating point binary search</li>
+            <li>Peak element (unimodal function)</li>
+            <li>Find sqrt, power using binary search</li>
+            <li>Ternary search (unimodal functions)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/binary-search/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Binary Search</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=binary+search" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Bin Search</a>
+            <span class="lc lc-tag">33, 34, 153, 162, 240, 378</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-title">Strings</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-abc" aria-hidden="true"></i> String Algorithms</div>
+          <ul class="subs">
+            <li>KMP (Knuth-Morris-Pratt): O(n+m) pattern match</li>
+            <li>KMP failure function construction</li>
+            <li>Z-algorithm: Z-array for pattern matching</li>
+            <li>Rabin-Karp: rolling hash for substring search</li>
+            <li>Aho-Corasick: multi-pattern matching (trie + KMP)</li>
+            <li>Boyer-Moore: bad character + good suffix heuristic</li>
+            <li>Palindrome: expand around center</li>
+            <li>Manacher's algorithm: all palindromes in O(n)</li>
+            <li>Anagram detection: sliding window + freq map</li>
+            <li>Longest common substring vs subsequence</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/string/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Strings</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=strings" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Strings</a>
+            <span class="lc lc-tag">28, 5, 647, 214, 1044</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-hash" aria-hidden="true"></i> Hashing <span class="var-pill">key patterns</span></div>
+          <ul class="subs">
+            <li>Hash map: O(1) average insert/lookup</li>
+            <li>Hash set for visited / duplicates</li>
+            <li>Frequency map pattern</li>
+            <li>Two-sum: value → index map</li>
+            <li>Subarray sum = k: prefix sum + hash map</li>
+            <li>Group anagrams: sorted key or char-count key</li>
+            <li>Rolling hash: polynomial hashing</li>
+            <li>Collision handling: chaining vs open addressing</li>
+            <li>Load factor, rehashing</li>
+            <li>Custom hashCode design</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/hash-table/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Hash Table</a>
+            <span class="lc lc-tag">1, 49, 560, 128, 146, 347</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tip">⚡ <strong>FAANG tip:</strong> Sliding window + hash map solves roughly 40% of medium string/array problems. KMP is rarely asked directly but shows up in "implement strStr()" variants. Binary search on answer is extremely common — practice "minimize the maximum" style problems.</div>
+  </div>
+</div>
+
+<!-- PHASE 3 -->
+<div class="phase p3">
+  <div class="ph" onclick="tog(this)">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:3px">
+        <span class="pbadge">Phase 3</span>
+        <span class="ptitle">Linked Lists, Stacks & Queues</span>
+      </div>
+      <div class="psub">Pointer manipulation · Monotonic structures · Deque</div>
+    </div>
+    <span class="chev">▼</span>
+  </div>
+  <div class="pbody">
+    <div class="sec">
+      <div class="sec-title">Linked Lists</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-link" aria-hidden="true"></i> Singly Linked List</div>
+          <ul class="subs">
+            <li>Traversal, insertion (head, tail, middle)</li>
+            <li>Deletion by value / by position</li>
+            <li>Reverse: iterative and recursive</li>
+            <li>Reverse in groups of k</li>
+            <li>Find middle: slow-fast pointer</li>
+            <li>Detect cycle: Floyd's cycle detection</li>
+            <li>Find cycle start: Floyd's phase 2</li>
+            <li>Merge two sorted lists</li>
+            <li>Merge k sorted lists (heap or divide & conquer)</li>
+            <li>Remove Nth node from end (two-pass, one-pass)</li>
+            <li>Palindrome linked list</li>
+            <li>Intersection of two linked lists</li>
+            <li>Add two numbers (carry propagation)</li>
+            <li>Copy list with random pointer (deep copy)</li>
+            <li>Flatten a multilevel linked list</li>
+            <li>LRU Cache implementation</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/linked-list/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Linked List</a>
+            <span class="lc lc-tag">206, 21, 23, 141, 142, 160, 146</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-arrows-exchange" aria-hidden="true"></i> Doubly Linked List & Skip List</div>
+          <ul class="subs">
+            <li>DLL: prev + next pointers</li>
+            <li>DLL-based LRU Cache (O(1) get/put)</li>
+            <li>LFU Cache (DLL + hashmap of freq)</li>
+            <li>Skip list: probabilistic O(log n) search</li>
+            <li>XOR linked list (memory-efficient DLL)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/problems/design-skiplist/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC 1206</a>
+            <span class="lc lc-tag">146, 460</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-title">Stacks & Queues</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-stack" aria-hidden="true"></i> Stack <span class="var-pill">monotonic key</span></div>
+          <ul class="subs">
+            <li>LIFO operations: push, pop, peek, isEmpty</li>
+            <li>Valid parentheses / bracket matching</li>
+            <li>Evaluate postfix (RPN) expression</li>
+            <li>Infix to postfix conversion (shunting-yard)</li>
+            <li>Min stack (O(1) getMin)</li>
+            <li>Max stack</li>
+            <li>Monotonic stack — increasing: next greater element</li>
+            <li>Monotonic stack — decreasing: next smaller element</li>
+            <li>Previous greater/smaller element (look left)</li>
+            <li>Largest rectangle in histogram</li>
+            <li>Maximal rectangle in matrix</li>
+            <li>Daily temperatures (NGE variant)</li>
+            <li>Sum of subarray minimums</li>
+            <li>Remove k digits (greedy + stack)</li>
+            <li>Decode string (nested brackets)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/monotonic-stack/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Mono Stack</a>
+            <span class="lc lc-tag">84, 85, 739, 907, 402, 394</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-layout-list" aria-hidden="true"></i> Queue & Deque</div>
+          <ul class="subs">
+            <li>FIFO: enqueue, dequeue, front, rear</li>
+            <li>Circular queue implementation</li>
+            <li>Implement queue using two stacks</li>
+            <li>Implement stack using two queues</li>
+            <li>Monotonic deque: sliding window max/min</li>
+            <li>BFS using queue (multi-source, 0-1 BFS)</li>
+            <li>Priority queue (min-heap / max-heap)</li>
+            <li>Double-ended queue (deque) operations</li>
+            <li>Design circular deque</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/queue/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Queue</a>
+            <span class="lc lc-tag">239, 232, 225, 622, 641</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tip">⚡ <strong>FAANG tip:</strong> Monotonic stack is one of the most underrated patterns — once you see it, you spot it everywhere (NGE, histograms, stock span). LRU cache via DLL + hashmap is a classic design question asked at Meta, Google, and Amazon.</div>
+  </div>
+</div>
+
+<!-- PHASE 4 -->
+<div class="phase p4">
+  <div class="ph" onclick="tog(this)">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:3px">
+        <span class="pbadge">Phase 4</span>
+        <span class="ptitle">Trees & Heaps</span>
+      </div>
+      <div class="psub">BST · AVL · Segment tree · Fenwick tree · Heap patterns</div>
+    </div>
+    <span class="chev">▼</span>
+  </div>
+  <div class="pbody">
+    <div class="sec">
+      <div class="sec-title">Binary Trees</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-binary-tree" aria-hidden="true"></i> Traversals <span class="var-pill">all orders</span></div>
+          <ul class="subs">
+            <li>Inorder: left → root → right (iterative + recursive)</li>
+            <li>Preorder: root → left → right</li>
+            <li>Postorder: left → right → root</li>
+            <li>Level order (BFS): queue-based</li>
+            <li>Zigzag level order</li>
+            <li>Vertical order traversal</li>
+            <li>Diagonal traversal</li>
+            <li>Morris traversal (O(1) space inorder)</li>
+            <li>Boundary traversal</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/tree/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Trees</a>
+            <span class="lc lc-tag">94, 102, 103, 314, 987</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-git-fork" aria-hidden="true"></i> Tree Problems</div>
+          <ul class="subs">
+            <li>Height, depth, diameter</li>
+            <li>Check balanced / symmetric / same tree</li>
+            <li>Lowest Common Ancestor (LCA): brute, parent-pointer, binary lifting</li>
+            <li>Path sum: root-to-leaf, any path</li>
+            <li>Max path sum (can go through any node)</li>
+            <li>Serialize / deserialize binary tree</li>
+            <li>Construct from inorder + preorder/postorder</li>
+            <li>Count nodes in complete binary tree: O(log²n)</li>
+            <li>Flatten tree to linked list</li>
+            <li>Right side view</li>
+            <li>All paths from root to leaf</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/binary-tree/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Bin Tree</a>
+            <span class="lc lc-tag">124, 297, 236, 105, 222, 114</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-search" aria-hidden="true"></i> BST <span class="var-pill">4 key ops</span></div>
+          <ul class="subs">
+            <li>Search, insert, delete in BST</li>
+            <li>BST delete: 3 cases (leaf, one child, two children)</li>
+            <li>Validate BST (inorder must be sorted)</li>
+            <li>Kth smallest / largest in BST</li>
+            <li>Floor, ceil in BST</li>
+            <li>Inorder successor / predecessor</li>
+            <li>Convert sorted array/list to BST</li>
+            <li>BST iterator (inorder, lazy)</li>
+            <li>Recover BST (two nodes swapped)</li>
+            <li>Merge two BSTs</li>
+            <li>Count BSTs with n nodes (Catalan number)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/binary-search-tree/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC BST</a>
+            <span class="lc lc-tag">98, 230, 285, 99, 108, 173</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-adjust" aria-hidden="true"></i> Balanced Trees</div>
+          <ul class="subs">
+            <li>AVL Tree: rotations (LL, RR, LR, RL)</li>
+            <li>AVL insertion, deletion with rebalancing</li>
+            <li>Red-Black Tree: 5 properties, color flips</li>
+            <li>RB Tree: insert / delete cases</li>
+            <li>B-Tree: m-way search tree, database use</li>
+            <li>B+ Tree: all data at leaves (MySQL InnoDB)</li>
+            <li>Treap: tree + heap priority (randomized BST)</li>
+            <li>Splay Tree: move-to-root on access</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=trees" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Trees</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-title">Heaps & Advanced Trees</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-triangle" aria-hidden="true"></i> Heap / Priority Queue</div>
+          <ul class="subs">
+            <li>Min-heap, max-heap: insert O(log n), extractMin O(log n)</li>
+            <li>Heapify: build heap in O(n)</li>
+            <li>Heap sort: O(n log n) in-place</li>
+            <li>Kth largest element: min-heap of size k</li>
+            <li>Kth smallest in sorted matrix</li>
+            <li>Merge k sorted lists</li>
+            <li>Median of data stream: two heaps</li>
+            <li>Top k frequent elements</li>
+            <li>Task scheduler: max-heap + cooldown</li>
+            <li>Dijkstra with priority queue</li>
+            <li>Indexed heap (Prim's MST)</li>
+            <li>Fibonacci heap (amortized O(1) decrease-key)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/heap-priority-queue/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Heap</a>
+            <span class="lc lc-tag">215, 295, 347, 378, 621, 23</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-chart-bar" aria-hidden="true"></i> Segment Tree <span class="var-pill">range queries</span></div>
+          <ul class="subs">
+            <li>Build segment tree: O(n)</li>
+            <li>Point update: O(log n)</li>
+            <li>Range query (sum, min, max): O(log n)</li>
+            <li>Lazy propagation: range update O(log n)</li>
+            <li>Segment tree with lazy: range add, range set</li>
+            <li>Persistent segment tree</li>
+            <li>Merge sort tree (offline range distinct count)</li>
+            <li>Segment tree beats</li>
+            <li>2D segment tree</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/segment-tree/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Seg Tree</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=data+structures" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF DS</a>
+            <span class="lc lc-tag">307, 315, 327, 493</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-binary-tree-2" aria-hidden="true"></i> Fenwick Tree (BIT)</div>
+          <ul class="subs">
+            <li>Binary Indexed Tree concept (lowbit trick)</li>
+            <li>Point update, prefix query: O(log n)</li>
+            <li>Range update, point query</li>
+            <li>Range update, range query (two BITs)</li>
+            <li>2D BIT: matrix prefix sums</li>
+            <li>BIT for order statistics (kth element)</li>
+            <li>Inversion count using BIT</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/binary-indexed-tree/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC BIT</a>
+            <span class="lc lc-tag">315, 493, 1649</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-topology-star" aria-hidden="true"></i> Trie (Prefix Tree)</div>
+          <ul class="subs">
+            <li>Insert, search, startsWith: O(L)</li>
+            <li>Delete from trie</li>
+            <li>Word search in matrix (trie + DFS)</li>
+            <li>Auto-complete system</li>
+            <li>Longest word with all prefixes</li>
+            <li>XOR trie: maximum XOR of two numbers</li>
+            <li>Compressed trie (Patricia trie)</li>
+            <li>Suffix trie / suffix array</li>
+            <li>Aho-Corasick automaton (trie + failure links)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/trie/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Trie</a>
+            <span class="lc lc-tag">208, 212, 421, 745, 1268</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tip">⚡ <strong>FAANG tip:</strong> Segment tree + lazy propagation is the Swiss Army knife of competitive programming. Trie is the go-to for prefix/autocomplete questions. LCA with binary lifting is crucial for hard tree problems.</div>
+  </div>
+</div>
+
+<!-- PHASE 5 -->
+<div class="phase p5">
+  <div class="ph" onclick="tog(this)">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:3px">
+        <span class="pbadge">Phase 5</span>
+        <span class="ptitle">Graphs</span>
+      </div>
+      <div class="psub">BFS · DFS · Shortest path · MST · Topological sort · Advanced graph</div>
+    </div>
+    <span class="chev">▼</span>
+  </div>
+  <div class="pbody">
+    <div class="sec">
+      <div class="sec-title">Graph Fundamentals & Traversal</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-topology-full" aria-hidden="true"></i> Representation & Basics</div>
+          <ul class="subs">
+            <li>Adjacency matrix vs adjacency list</li>
+            <li>Edge list representation</li>
+            <li>Directed vs undirected</li>
+            <li>Weighted vs unweighted</li>
+            <li>Dense vs sparse graph</li>
+            <li>In-degree, out-degree</li>
+            <li>Connected, strongly connected components</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-wave-sine" aria-hidden="true"></i> BFS <span class="var-pill">multi-source · 0-1</span></div>
+          <ul class="subs">
+            <li>Standard BFS: O(V+E)</li>
+            <li>Multi-source BFS (rotting oranges, walls & gates)</li>
+            <li>0-1 BFS using deque (edge weight 0 or 1)</li>
+            <li>BFS on grid (4-directional, 8-directional)</li>
+            <li>Bidirectional BFS (faster shortest path)</li>
+            <li>BFS level = shortest path in unweighted graph</li>
+            <li>Word ladder (BFS on implicit graph)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/breadth-first-search/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC BFS</a>
+            <span class="lc lc-tag">127, 286, 994, 1162, 1293</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-route" aria-hidden="true"></i> DFS <span class="var-pill">coloring · bridges</span></div>
+          <ul class="subs">
+            <li>Iterative DFS (stack-based)</li>
+            <li>Recursive DFS with visited set</li>
+            <li>Cycle detection: undirected (parent tracking)</li>
+            <li>Cycle detection: directed (color — white/gray/black)</li>
+            <li>DFS timestamps: discovery, finish time</li>
+            <li>Bridges and articulation points (Tarjan's)</li>
+            <li>Number of islands and flood fill</li>
+            <li>All paths from source to target</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/depth-first-search/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC DFS</a>
+            <span class="lc lc-tag">200, 130, 695, 797, 1192</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-arrows-sort" aria-hidden="true"></i> Topological Sort <span class="var-pill">2 algos</span></div>
+          <ul class="subs">
+            <li>Kahn's algorithm (BFS in-degree): O(V+E)</li>
+            <li>DFS-based topological sort</li>
+            <li>Detect cycle in directed graph using Kahn's</li>
+            <li>Course schedule problems</li>
+            <li>Alien dictionary (topological order)</li>
+            <li>Parallel courses (level in topo order)</li>
+            <li>Task scheduling with dependencies</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/topological-sort/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Topo Sort</a>
+            <span class="lc lc-tag">207, 210, 269, 329, 1136</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-title">Shortest Path & MST</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-arrows-minimize" aria-hidden="true"></i> Shortest Path Algorithms</div>
+          <ul class="subs">
+            <li>Dijkstra: O((V+E) log V) with min-heap</li>
+            <li>Dijkstra: why it fails with negative edges</li>
+            <li>Bellman-Ford: O(VE), handles negative edges</li>
+            <li>Bellman-Ford: negative cycle detection</li>
+            <li>Floyd-Warshall: all-pairs O(V³)</li>
+            <li>Johnson's algorithm: all-pairs with negative edges</li>
+            <li>SPFA (Shortest Path Faster Algorithm)</li>
+            <li>A* search: Dijkstra + heuristic</li>
+            <li>Shortest path in DAG: topo sort + relax</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/shortest-path/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Shortest Path</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=shortest+paths" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF SSSP</a>
+            <span class="lc lc-tag">743, 787, 1514, 1631, 1976</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-circles-relation" aria-hidden="true"></i> Union-Find (DSU)</div>
+          <ul class="subs">
+            <li>Quick find, quick union</li>
+            <li>Union by rank / size</li>
+            <li>Path compression</li>
+            <li>Both: near O(α(n)) amortized</li>
+            <li>Connected components counting</li>
+            <li>Number of islands II (online queries)</li>
+            <li>Redundant connection (cycle in graph)</li>
+            <li>Accounts merge</li>
+            <li>Bipartite check with DSU</li>
+            <li>DSU on tree (small-to-large merging)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/union-find/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Union Find</a>
+            <span class="lc lc-tag">684, 685, 721, 765, 1202</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-trees" aria-hidden="true"></i> Minimum Spanning Tree</div>
+          <ul class="subs">
+            <li>Kruskal's: sort edges + DSU, O(E log E)</li>
+            <li>Prim's: greedy + indexed heap, O(E log V)</li>
+            <li>Borůvka's algorithm</li>
+            <li>MST uniqueness conditions</li>
+            <li>Maximum spanning tree (negate weights)</li>
+            <li>Second minimum spanning tree</li>
+            <li>Minimax path between two nodes (MST property)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/minimum-spanning-tree/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC MST</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=minimum+spanning+tree" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF MST</a>
+            <span class="lc lc-tag">1135, 1168, 1489, 1584</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-arrows-cross" aria-hidden="true"></i> Advanced Graph</div>
+          <ul class="subs">
+            <li>SCC: Kosaraju's (2 DFS passes)</li>
+            <li>SCC: Tarjan's (DFS + stack + low link)</li>
+            <li>Bipartite check (2-coloring with BFS/DFS)</li>
+            <li>Eulerian path/circuit: Hierholzer's algorithm</li>
+            <li>Hamiltonian path: NP-complete, bitmask DP</li>
+            <li>Network flow: Ford-Fulkerson (DFS augmentation)</li>
+            <li>Max flow: Edmonds-Karp (BFS, O(VE²))</li>
+            <li>Max flow: Dinic's algorithm (O(V²E))</li>
+            <li>Min cut from max flow (Ford-Fulkerson theorem)</li>
+            <li>Bipartite matching: Hungarian algorithm</li>
+            <li>Hopcroft-Karp: max bipartite matching O(E√V)</li>
+            <li>Virtual node trick (connect sources/sinks)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/strongly-connected-component/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC SCC</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=flows" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Flows</a>
+            <span class="lc lc-tag">332, 765, 1192, 1489</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tip">⚡ <strong>FAANG tip:</strong> Graph is the most common hard problem category. Build pattern recognition: island-style → DFS/BFS flood fill; dependency order → topological sort; cheapest connection → Dijkstra or MST; grouping → DSU. Dijkstra on implicit graphs (word ladder, shortest transformation) is very common.</div>
+  </div>
+</div>
+
+<!-- PHASE 6 -->
+<div class="phase p6">
+  <div class="ph" onclick="tog(this)">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:3px">
+        <span class="pbadge">Phase 6</span>
+        <span class="ptitle">Dynamic Programming</span>
+      </div>
+      <div class="psub">1D · 2D · Interval · Bitmask · Tree DP · Digit DP</div>
+    </div>
+    <span class="chev">▼</span>
+  </div>
+  <div class="pbody">
+    <div class="sec">
+      <div class="sec-title">DP Fundamentals & 1D DP</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-brain" aria-hidden="true"></i> DP Thinking Framework</div>
+          <ul class="subs">
+            <li>Optimal substructure + overlapping subproblems</li>
+            <li>Top-down (memoization) vs bottom-up (tabulation)</li>
+            <li>State definition: what changes between subproblems</li>
+            <li>State transition: recurrence relation</li>
+            <li>Base cases</li>
+            <li>Space optimization: rolling array</li>
+            <li>Reconstructing the solution (parent pointers)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-ruler-2" aria-hidden="true"></i> Classic 1D DP</div>
+          <ul class="subs">
+            <li>Fibonacci / climbing stairs / house robber</li>
+            <li>Longest Increasing Subsequence (LIS): O(n²) and O(n log n)</li>
+            <li>LIS variants: LDS, LNDS, LCIS</li>
+            <li>Coin change: min coins (unbounded knapsack)</li>
+            <li>Coin change: count ways</li>
+            <li>Word break (DP + trie)</li>
+            <li>Jump game I (greedy) / II (DP/greedy)</li>
+            <li>Decode ways</li>
+            <li>Min cost climbing stairs</li>
+            <li>Maximum sum increasing subsequence</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/dynamic-programming/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC DP</a>
+            <span class="lc lc-tag">70, 198, 300, 322, 139, 45</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-title">2D DP & Knapsack Family</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-grid-dots" aria-hidden="true"></i> 2D DP</div>
+          <ul class="subs">
+            <li>Unique paths on grid (with/without obstacles)</li>
+            <li>Minimum path sum on grid</li>
+            <li>Dungeon game (reverse DP)</li>
+            <li>Cherry pickup (two-agent DP)</li>
+            <li>Longest Common Subsequence (LCS)</li>
+            <li>LCS variants: Edit distance, Shortest common supersequence</li>
+            <li>Longest Palindromic Subsequence</li>
+            <li>Wildcard matching (? and *)</li>
+            <li>Regex matching (. and *)</li>
+            <li>Matrix chain multiplication</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/dynamic-programming/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC DP</a>
+            <span class="lc lc-tag">62, 64, 174, 1143, 72, 44, 10</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-backpack" aria-hidden="true"></i> Knapsack Family <span class="var-pill">5 variants</span></div>
+          <ul class="subs">
+            <li>0/1 Knapsack: each item once</li>
+            <li>Unbounded Knapsack: each item unlimited times</li>
+            <li>Bounded Knapsack: each item limited count</li>
+            <li>Fractional Knapsack (greedy, not DP)</li>
+            <li>Multi-dimensional knapsack</li>
+            <li>Partition equal subset sum (subset sum variant)</li>
+            <li>Target sum (assign +/-)</li>
+            <li>Last stone weight II</li>
+            <li>Minimum subset difference</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/knapsack/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Knapsack</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=dp,knapsack" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Knapsack</a>
+            <span class="lc lc-tag">416, 494, 474, 879, 1049</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-calendar" aria-hidden="true"></i> Interval DP</div>
+          <ul class="subs">
+            <li>Burst balloons</li>
+            <li>Strange printer</li>
+            <li>Remove boxes</li>
+            <li>Minimum cost to merge stones</li>
+            <li>Palindrome partitioning II (min cuts)</li>
+            <li>Optimal BST (Knuth's optimization)</li>
+            <li>Zuma game</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/dynamic-programming/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC DP</a>
+            <span class="lc lc-tag">312, 664, 546, 1000, 132</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-binary" aria-hidden="true"></i> Bitmask DP</div>
+          <ul class="subs">
+            <li>TSP (Travelling Salesman): DP on subsets O(2ⁿ·n²)</li>
+            <li>Assign work: bitmask over workers</li>
+            <li>Hamiltonian path via bitmask DP</li>
+            <li>Count ways to cover a board</li>
+            <li>Broken profile DP (plug DP) for tilings</li>
+            <li>SOS DP (Sum over Subsets)</li>
+            <li>Subset enumeration: O(3ⁿ)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/bitmask/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Bitmask</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=bitmasks" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Bitmask</a>
+            <span class="lc lc-tag">847, 943, 1125, 1349, 1723</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-title">Advanced DP</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-binary-tree" aria-hidden="true"></i> Tree DP</div>
+          <ul class="subs">
+            <li>DP on tree: subtree states passed upward</li>
+            <li>Diameter of tree via DP</li>
+            <li>Max independent set on tree</li>
+            <li>Tree knapsack: assign budget to subtrees</li>
+            <li>Rerooting technique: O(n) all-root DP</li>
+            <li>DP on DAG</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=dp,trees" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Tree DP</a>
+            <span class="lc lc-tag">337, 968, 1245, 2246</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-number" aria-hidden="true"></i> Digit DP</div>
+          <ul class="subs">
+            <li>Count numbers in [L,R] satisfying property</li>
+            <li>State: position, tight constraint, leading zeros</li>
+            <li>Count digit-sum = k in range</li>
+            <li>Non-decreasing digits</li>
+            <li>Numbers without digit d</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/dynamic-programming/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC DP</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=dp" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF DP</a>
+            <span class="lc lc-tag">233, 357, 600, 902, 1012</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-trending-up" aria-hidden="true"></i> DP Optimizations</div>
+          <ul class="subs">
+            <li>Divide & Conquer optimization: O(n² → n log n)</li>
+            <li>Convex hull trick (CHT): linear DP O(n)</li>
+            <li>Li Chao tree (CHT with arbitrary queries)</li>
+            <li>Knuth-Yao speedup for interval DP</li>
+            <li>SMAWK algorithm</li>
+            <li>Aliens trick (WQS binary search / lambda optimization)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-cf" href="https://codeforces.com/blog/entry/77404" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF CHT Guide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tip">⚡ <strong>FAANG tip:</strong> DP is the #1 topic at FAANG for hard problems. Start by nailing the state definition — if you can write dp[i][j] = "..." in plain English, the code follows. Practice DP on LeetCode's curated list: the "DP for Beginners" and "Dynamic Programming Patterns" discussion posts.</div>
+  </div>
+</div>
+
+<!-- PHASE 7 -->
+<div class="phase p7">
+  <div class="ph" onclick="tog(this)">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:3px">
+        <span class="pbadge">Phase 7</span>
+        <span class="ptitle">Greedy, Sorting & Divide and Conquer</span>
+      </div>
+      <div class="psub">All sorting algos · Greedy proofs · Divide & conquer patterns</div>
+    </div>
+    <span class="chev">▼</span>
+  </div>
+  <div class="pbody">
+    <div class="sec">
+      <div class="sec-title">Sorting Algorithms</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-arrows-sort" aria-hidden="true"></i> Comparison-based Sorts</div>
+          <ul class="subs">
+            <li>Bubble sort: O(n²), stable</li>
+            <li>Selection sort: O(n²), unstable</li>
+            <li>Insertion sort: O(n²), O(n) best, stable — good for nearly sorted</li>
+            <li>Merge sort: O(n log n), stable, O(n) space</li>
+            <li>Quicksort: O(n log n) avg, O(n²) worst, unstable</li>
+            <li>Quicksort: Lomuto vs Hoare partition</li>
+            <li>3-way quicksort (for duplicates)</li>
+            <li>Randomized quicksort</li>
+            <li>Heap sort: O(n log n), in-place, unstable</li>
+            <li>Shell sort: O(n^1.5) gap sequences</li>
+            <li>Tim sort (Python/Java built-in): merge + insertion</li>
+            <li>Intro sort (C++ std::sort): quicksort + heapsort + insertion</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/sorting/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Sorting</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-hash" aria-hidden="true"></i> Non-comparison Sorts</div>
+          <ul class="subs">
+            <li>Counting sort: O(n+k), stable</li>
+            <li>Radix sort: O(d·(n+k)) — LSD, MSD variants</li>
+            <li>Bucket sort: O(n) average for uniform data</li>
+            <li>Lower bound for comparison sorting: Ω(n log n)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-select" aria-hidden="true"></i> Order Statistics</div>
+          <ul class="subs">
+            <li>QuickSelect: O(n) average kth element</li>
+            <li>Median of medians: O(n) worst case kth element</li>
+            <li>Inversion count: merge sort based O(n log n)</li>
+            <li>Count smaller after self</li>
+            <li>K closest points (heap / quickselect)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/quickselect/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC QuickSelect</a>
+            <span class="lc lc-tag">215, 315, 973, 1985</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-title">Greedy Algorithms</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-arrows-maximize" aria-hidden="true"></i> Greedy Patterns</div>
+          <ul class="subs">
+            <li>Activity selection / interval scheduling</li>
+            <li>Interval merging</li>
+            <li>Interval partitioning (min platforms)</li>
+            <li>Job scheduling with deadlines</li>
+            <li>Huffman encoding (greedy + priority queue)</li>
+            <li>Fractional knapsack</li>
+            <li>Minimum number of arrows to burst balloons</li>
+            <li>Gas station (circular greedy)</li>
+            <li>Candy distribution</li>
+            <li>Jump game (greedy farthest reach)</li>
+            <li>Meeting rooms I, II</li>
+            <li>Task scheduler (greedy + math)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/greedy/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Greedy</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=greedy" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Greedy</a>
+            <span class="lc lc-tag">55, 56, 135, 253, 406, 452, 621</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-cut" aria-hidden="true"></i> Divide and Conquer</div>
+          <ul class="subs">
+            <li>Merge sort (canonical D&C)</li>
+            <li>Binary search</li>
+            <li>Closest pair of points: O(n log n)</li>
+            <li>Strassen's matrix multiplication: O(n^2.81)</li>
+            <li>Maximum subarray (D&C): O(n log n)</li>
+            <li>Fast Fourier Transform (FFT): O(n log n)</li>
+            <li>Polynomial multiplication via FFT</li>
+            <li>NTT (Number Theoretic Transform)</li>
+            <li>Karatsuba multiplication</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/divide-and-conquer/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC D&C</a>
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=divide+and+conquer" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF D&C</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tip">⚡ <strong>FAANG tip:</strong> Greedy correctness must be proved, not assumed. The standard proof is exchange argument: assume a greedy choice is suboptimal, show swapping to greedy doesn't make things worse. Interval problems are the most common greedy interview category.</div>
+  </div>
+</div>
+
+<!-- PHASE 8 -->
+<div class="phase p8">
+  <div class="ph" onclick="tog(this)">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:3px">
+        <span class="pbadge">Phase 8</span>
+        <span class="ptitle">Advanced & FAANG-Level Topics</span>
+      </div>
+      <div class="psub">Heavy-light decomposition · Sqrt decomp · Randomized algos · Problem patterns</div>
+    </div>
+    <span class="chev">▼</span>
+  </div>
+  <div class="pbody">
+    <div class="sec">
+      <div class="sec-title">Advanced Data Structures</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-cut" aria-hidden="true"></i> Heavy-Light Decomposition</div>
+          <ul class="subs">
+            <li>HLD: decompose tree into chains</li>
+            <li>Path queries on tree in O(log²n)</li>
+            <li>HLD + segment tree for path max/sum/update</li>
+            <li>Euler tour (flatten tree to array for LCA, subtree queries)</li>
+            <li>Centroid decomposition</li>
+            <li>DSU on tree (small-to-large)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=trees,data+structures" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF HLD</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-square-root" aria-hidden="true"></i> Sqrt Decomposition</div>
+          <ul class="subs">
+            <li>Block decomposition for range queries: O(√n)</li>
+            <li>Mo's algorithm: offline range queries O((n+q)√n)</li>
+            <li>Mo's with modifications (rollback)</li>
+            <li>Mo's on trees</li>
+            <li>Sqrt decomp on queries (batching)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=sqrt+decomposition" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF √ Decomp</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-dice" aria-hidden="true"></i> Randomized Algorithms</div>
+          <ul class="subs">
+            <li>Randomized quicksort / quickselect</li>
+            <li>Skip list (probabilistic)</li>
+            <li>Reservoir sampling (kth element from stream)</li>
+            <li>Bloom filter: probabilistic membership</li>
+            <li>Miller-Rabin primality test (randomized)</li>
+            <li>Pollard's rho factorization</li>
+            <li>Monte Carlo vs Las Vegas algorithms</li>
+            <li>Hashing with randomization (prevent hash attacks)</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/randomized/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Randomized</a>
+            <span class="lc lc-tag">382, 398, 470, 478, 528</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-sparkles" aria-hidden="true"></i> Key FAANG Problem Patterns</div>
+          <ul class="subs">
+            <li>Median of stream: two heaps</li>
+            <li>Design Twitter (heap + linked list)</li>
+            <li>Design search autocomplete (trie + DFS/BFS)</li>
+            <li>Snapshot array (binary search + versioning)</li>
+            <li>Time-based key-value store</li>
+            <li>Range module (sorted set of intervals)</li>
+            <li>Find median from data stream</li>
+            <li>Random pick with weight</li>
+            <li>Online stock span (monotonic stack)</li>
+            <li>Exam room (sorted set + greedy)</li>
+            <li>My calendar I/II/III (segment tree / sorted map)</li>
+            <li>Data stream as disjoint intervals</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-lc" href="https://leetcode.com/tag/design/" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>LC Design</a>
+            <span class="lc lc-tag">295, 355, 642, 981, 715, 352</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-title">String Advanced & Geometry</div>
+      <div class="grid">
+        <div class="card">
+          <div class="cname"><i class="ti ti-letter-case" aria-hidden="true"></i> Suffix Structures</div>
+          <ul class="subs">
+            <li>Suffix array: O(n log n) construction (SA-IS)</li>
+            <li>LCP array (Kasai's algorithm)</li>
+            <li>Suffix automaton (SAM): O(n) all substrings</li>
+            <li>Suffix tree (Ukkonen's algorithm)</li>
+            <li>Longest common substring via SA + LCP</li>
+            <li>Number of distinct substrings: suffix automaton</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=string+suffix+structures" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Suffix</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cname"><i class="ti ti-geometry" aria-hidden="true"></i> Computational Geometry</div>
+          <ul class="subs">
+            <li>Convex hull: Graham scan O(n log n)</li>
+            <li>Convex hull: Jarvis march O(nh)</li>
+            <li>Line intersection: cross product</li>
+            <li>Point in polygon: ray casting</li>
+            <li>Rotating calipers: diameter of convex hull</li>
+            <li>Closest pair of points</li>
+          </ul>
+          <div class="links">
+            <a class="lc lc-cf" href="https://codeforces.com/problemset?tags=geometry" target="_blank"><i class="ti ti-external-link" style="font-size:11px"></i>CF Geometry</a>
+            <span class="lc lc-tag">587, 469, 149</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tip">⚡ <strong>FAANG tip:</strong> Design problems (LRU, LFU, Twitter, Autocomplete) appear constantly at Meta and Amazon. These test your ability to combine multiple data structures. Always clarify constraints before designing — O(1) vs O(log n) requirements completely change the solution.</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function tog(ph){
+  const body=ph.nextElementSibling;
+  const chev=ph.querySelector('.chev');
+  const open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  chev.classList.toggle('open',!open);
+}
+</script>

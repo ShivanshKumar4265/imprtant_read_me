@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relieving Letter – Shivansh Kumar</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@300;400;500;700&family=Great+Vibes&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Open Sans', Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  .top-bar {
+    background: linear-gradient(90deg, #97002E 0%, #7D003A 100%);
+    padding: 14px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .top-bar .tagline {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .top-bar .tagline span {
+    opacity: 0.75;
+    margin: 0 6px;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.35);
+    border-radius: 6px;
+    padding: 6px 14px;
+  }
+
+  .logo-area img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+
+  .logo-area .logo-text {
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .logo-in {
+    display: inline-block;
+    border: 2px solid rgba(255,255,255,0.90);
+    padding: 1px 5px 1px 5px;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    line-height: 1.35;
+    margin-right: 1px;
+  }
+
+  .logo-ventics {
+    font-size: 17px;
+    font-weight: 300;
+    letter-spacing: 2.5px;
+  }
+
+  .left-accent {
+    position: absolute;
+    left: 0;
+    top: 58px;
+    width: 8px;
+    height: calc(100% - 120px);
+    background: linear-gradient(180deg, #97002E 0%, #7D003A 50%, #2C3E50 100%);
+  }
+
+  .right-accent {
+    position: absolute;
+    right: 0;
+    bottom: 60px;
+    width: 8px;
+    height: 200px;
+    background: linear-gradient(180deg, #97002E 0%, #7D003A 100%);
+  }
+
+  .bottom-right-deco {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 0 80px 80px;
+    border-color: transparent transparent #7D003A transparent;
+  }
+
+  .bottom-left-deco {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 80px 0 0 80px;
+    border-color: transparent transparent transparent #97002E;
+  }
+
+  .watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 90px;
+    font-weight: 900;
+    color: rgba(151,0,46,0.04);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    font-family: 'Roboto', sans-serif;
+    pointer-events: none;
+    z-index: 1;
+    white-space: nowrap;
+  }
+
+  .content {
+    padding: 30px 55px 40px 55px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ref-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    font-size: 13px;
+    color: #444;
+    font-weight: 600;
+  }
+
+  .cert-title {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: #222;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #97002E;
+    padding-bottom: 10px;
+  }
+
+  .cert-subject {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #97002E;
+    margin-bottom: 30px;
+    font-family: 'Roboto', sans-serif;
+  }
+
+  .salutation {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .body-text {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #333;
+    text-align: justify;
+    margin-bottom: 18px;
+  }
+
+  .body-text strong { color: #111; font-weight: 700; }
+
+  .highlight-box {
+    background: #fdf2f2;
+    border-left: 4px solid #97002E;
+    padding: 14px 20px;
+    margin: 22px 0;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .highlight-box p {
+    font-size: 13.5px;
+    color: #333;
+    line-height: 1.7;
+    margin-bottom: 6px;
+  }
+
+  .highlight-box p:last-child { margin-bottom: 0; }
+
+  .highlight-box p span {
+    font-weight: 700;
+    color: #97002E;
+    min-width: 160px;
+    display: inline-block;
+  }
+
+  .closing-text {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #333;
+    margin-bottom: 18px;
+  }
+
+  .signature-section {
+    margin-top: 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .sig-right {
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── Digital Signature ── */
+  .sig-digital-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .cursive-sig {
+    font-family: 'Great Vibes', 'Dancing Script', cursive;
+    font-size: 46px;
+    color: #111;
+    line-height: 1.25;
+    letter-spacing: 0.5px;
+  }
+
+  .digital-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9.5px;
+    color: #1a6e1a;
+    font-weight: 600;
+    background: #f1faf1;
+    border: 1px solid #2a8a2a;
+    border-radius: 4px;
+    padding: 2px 9px;
+    margin-top: 5px;
+    font-family: 'Open Sans', Arial, sans-serif;
+    letter-spacing: 0.3px;
+  }
+
+  .sig-line {
+    width: 220px;
+    border-top: 1.5px solid #333;
+    margin-top: 10px;
+    margin-bottom: 6px;
+  }
+
+  .sig-name {
+    font-size: 13.5px;
+    color: #222;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .sig-label { font-size: 12.5px; color: #444; font-weight: 600; }
+  .sig-designation { font-size: 12px; color: #666; }
+
+  .bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #2C3E50 0%, #34495e 100%);
+    padding: 12px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .bottom-bar .address { color: #ccc; font-size: 11.5px; line-height: 1.5; }
+  .bottom-bar .address strong { color: #fff; font-size: 12px; }
+  .bottom-bar .contact { color: #ccc; font-size: 11.5px; text-align: right; line-height: 1.5; }
+  .bottom-bar .contact strong { color: #fff; }
+
+  .addr-icon, .phone-icon {
+    display: inline-block; width: 14px; height: 14px;
+    vertical-align: middle; margin-right: 4px;
+  }
+
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+    body {
+      background: none;
+      padding: 0;
+      margin: 0;
+      display: block;
+    }
+    .page {
+      box-shadow: none;
+      width: 210mm;
+      height: 297mm;
+      min-height: unset;
+      margin: 0;
+      overflow: hidden;
+      page-break-after: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-bar">
+    <div class="tagline">Idea <span>›</span> Innovation <span>›</span> Technology</div>
+    <div class="logo-area">
+      <img src="https://media.licdn.com/dms/image/v2/C4D0BAQFQfxs4kd_i4w/company-logo_100_100/company-logo_100_100/0/1636898235660/inventicstech_logo?e=1784160000&v=beta&t=DbGxGEOPaYUPuQashZTpI0GaRVRA2sAIH6ves83Fpr4" alt="Inventics Logo" onerror="this.style.display='none'">
+      <div class="logo-text">
+        <span class="logo-in">in</span><span class="logo-ventics">ventics</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="left-accent"></div>
+  <div class="right-accent"></div>
+  <div class="bottom-right-deco"></div>
+  <div class="bottom-left-deco"></div>
+  <div class="watermark">INVENTICS</div>
+
+  <div class="content">
+
+    <div class="ref-row">
+      <div>Employee ID – 2678</div>
+      <div>10<sup>th</sup> November 2025</div>
+    </div>
+
+    <div class="cert-title">To Whom So Ever It May Concern</div>
+    <div class="cert-subject">RELIEVING LETTER</div>
+
+    <p class="salutation">Dear Mr. Shivansh Kumar,</p>
+
+    <p class="body-text">
+      This is to inform you that your resignation from the position of <strong>Software Development Engineer</strong>
+      at <strong>Inventics Software Pvt. Ltd.</strong> has been duly accepted. You are hereby formally relieved from
+      your duties effective <strong>10<sup>th</sup> November 2025</strong>, which is your last working day with the organization.
+    </p>
+
+    <div class="highlight-box">
+      <p><span>Name:</span> Shivansh Kumar</p>
+      <p><span>Employee ID:</span> 2678</p>
+      <p><span>Department:</span> IT</p>
+      <p><span>Date of Joining:</span> 19<sup>th</sup> February 2024</p>
+      <p><span>Last Working Date:</span> 10<sup>th</sup> November 2025</p>
+      <p><span>Final Designation:</span> Software Development Engineer (SDE)</p>
+    </div>
+
+    <p class="body-text">
+      During his tenure with Inventics Software Pvt. Ltd., <strong>Mr. Shivansh Kumar</strong> has served the organization
+      with diligence and commitment. He has fulfilled all his professional obligations and has completed the necessary
+      handover formalities as required. All company assets, documents, and confidential information under his custody
+      have been duly returned and accounted for.
+    </p>
+
+    <p class="body-text">
+      We confirm that there are no dues pending against his name, and all statutory clearances have been completed as
+      per company policy.
+    </p>
+
+    <p class="body-text">
+      We appreciate his contributions during his tenure at Inventics and wish him great success in his future professional
+      endeavors. He leaves the organization with our best wishes and goodwill.
+    </p>
+
+    <p class="closing-text">
+      This letter is issued upon his request and may be used for all formal and official purposes.
+    </p>
+
+    <div class="signature-section">
+      <div style="flex:1;"></div>
+      <div class="sig-right">
+        <div class="sig-digital-area">
+          <div class="cursive-sig">Puneet R. Saharey</div>
+          <div class="digital-verified">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                stroke="#1a6e1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Digitally Signed &nbsp;|&nbsp; 10 Nov 2025
+          </div>
+        </div>
+        <div class="sig-line"></div>
+        <div class="sig-name">Puneet R. Saharey</div>
+        <div class="sig-label">Authorized Signatory</div>
+        <div class="sig-designation">Director – Inventics Software Pvt. Ltd.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <div class="address">
+      <svg class="addr-icon" fill="#aaa" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <strong>SVVS Tower, Bommanahalli, Bengaluru</strong><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Karnataka India – 560068
+    </div>
+    <div class="contact">
+      <svg class="phone-icon" fill="#aaa" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+      <strong>+91 8299886767</strong><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;www.inventics.tech
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

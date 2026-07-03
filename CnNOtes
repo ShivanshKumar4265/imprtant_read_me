@@ -1,0 +1,11 @@
+A assume B is in A's network
+but a is also assuming that subnet Mask of B is same as A
+the above one is no practically implemented, because both cant have same network 
+mask
+
+nid od c1 accordig to c1
+nid of c2 according to c1
+
+
+datapacket sent to router, and wiht help of routing table, 
+router decive where to send it.
